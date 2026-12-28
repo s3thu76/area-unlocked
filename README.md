@@ -61,19 +61,7 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph build [When it's built]
-        cities[City files] --> page[One HTML page]
-        source[Source code] --> page
-    end
-    page --> which{Which city?}
-    which -->|One of the nine| inside[Borders and counts<br>are in the page]
-    which -->|Any other| osm[Neighbourhoods and counts<br>from OpenStreetMap]
-    inside --> compare[Compare each area<br>with its own city]
-    osm --> compare
-    compare --> map[Map, explorer type<br>and picture]
-```
+![One page holds the code and nine cities. The borders and counts of those nine are inside it. Any other city is built on the spot from OpenStreetMap. Either way, every area is compared with the rest of its own city, and that gives you your map, an explorer type, blind spots and a picture to share.](docs/images/how-it-works.svg)
 
 It's plain JavaScript drawing on a canvas, with no framework and no map library. [The architecture notes](docs/architecture.md) cover how a whole city stays smooth on a phone, how a map is built for a city nobody prepared, and how 1,204 neighbourhoods fit into 200 KB.
 

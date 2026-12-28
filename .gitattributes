@@ -5,4 +5,5 @@
 *.geojson text diff
 
 *.png binary
-*.gif binary
+*.jpg binary
+*.webp binary
