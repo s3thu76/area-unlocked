@@ -1,16 +1,16 @@
 name: Release
 
-# Push a tag such as v1.1.0 to publish a release with its notes from CHANGELOG.md.
+# Runs when a release is published on GitHub. Tests that version once more and attaches the page.
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 
 permissions:
   contents: write
 
 jobs:
-  release:
-    name: Release
+  attach:
+    name: Test and attach the page
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -22,11 +22,16 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - name: Create the release
+      - name: Attach the page, and the changelog if there are no notes yet
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          NOTES: ${{ github.event.release.body }}
         run: |
-          node scripts/release-notes.mjs "$TAG" > notes.md
-          cp dist/index.html "area-unlocked-$TAG.html"
-          gh release create "$TAG" "area-unlocked-$TAG.html" --title "Area Unlocked $TAG" --notes-file notes.md
+          page="area-unlocked-$TAG.html"
+          cp dist/index.html "$page"
+          gh release upload "$TAG" "$page" --clobber
+          if [ -z "$NOTES" ]; then
+            node scripts/release-notes.mjs "$TAG" > notes.md
+            gh release edit "$TAG" --notes-file notes.md
+          fi

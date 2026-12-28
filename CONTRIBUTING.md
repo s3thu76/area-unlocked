@@ -39,6 +39,13 @@ npm run test:browser
 
 You can also use a browser you already have: `CHROME_PATH=/path/to/chrome npm run test:browser -- --project=chrome --project=android`.
 
+## Releasing
+
+1. Give the new version its own heading in [the changelog](CHANGELOG.md), and set it in `package.json`.
+2. [Publish a release](https://github.com/s3thu76/area-unlocked/releases/new) with a tag such as `v1.1.0`.
+
+A workflow then tests that version once more, attaches the finished page, and copies the notes from the changelog if you left them empty. The site doesn't wait for a release. It always shows the latest tested version of `main`.
+
 ## A few ground rules
 
 - **Keep it one page.** No runtime dependencies, no server, nothing that needs an account.
