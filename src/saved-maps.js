@@ -34,10 +34,13 @@ export function saveVisited(city, visited) {
     city.id,
     [...visited].map((index) => city.areas[index].name),
   );
-  write('last', { id: city.id, name: city.name, n: visited.size });
+  // Having a look at another city doesn't replace the one to continue with.
+  if (visited.size || read('last')?.id === city.id) {
+    write('last', { id: city.id, name: city.name, n: visited.size });
+  }
 }
 
-/** The city opened last, if anything was unlocked in it. */
+/** The city to continue with: the last one with something unlocked. */
 export function lastCity() {
   const last = read('last');
   return last?.n ? { id: last.id, name: last.name } : null;

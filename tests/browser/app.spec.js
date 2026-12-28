@@ -119,6 +119,22 @@ test.describe('unlocking', () => {
     await expect(score(page)).toHaveText('1 of 64 unlocked');
     await page.getByRole('button', { name: 'Tap again to clear' }).click();
     await expect(score(page)).toHaveText('0 of 64 unlocked');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Durham' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Continue Durham' })).toBeHidden();
+  });
+
+  test('a look at another city keeps the one to continue with', async ({ page }) => {
+    await pretendOutsideWorld(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Durham' }).click();
+    await unlock(page, 'Duke Forest');
+    await page.getByRole('button', { name: 'Change city' }).click();
+    await page.getByRole('button', { name: 'Chicago' }).click();
+    await expect(score(page)).toHaveText('0 of 98 unlocked');
+    await page.reload();
+    await page.getByRole('button', { name: 'Continue Durham' }).click();
+    await expect(score(page)).toHaveText('1 of 64 unlocked');
   });
 });
 
