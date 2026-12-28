@@ -154,7 +154,8 @@ h3 {
   color: var(--water);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-busy] {
   opacity: 0.55;
   cursor: default;
 }

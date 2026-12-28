@@ -41,7 +41,8 @@ export async function showPicture({ city, visited, analysis, tiles }) {
   share.hidden = !canShare;
   share.onclick = () => navigator.share({ files: [file] }).catch(() => {}); // closing it is fine
   save.classList.toggle('primary', !canShare);
-  byId('picture-dialog').showModal();
+  const dialog = byId('picture-dialog');
+  if (!dialog.open) dialog.showModal();
 }
 
 const unlockedLine = (city, { visited, total }) =>

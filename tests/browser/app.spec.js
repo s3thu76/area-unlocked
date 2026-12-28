@@ -199,6 +199,25 @@ test.describe('sharing', () => {
     const size = await picture.evaluate((image) => [image.naturalWidth, image.naturalHeight]);
     expect(size).toEqual([1080, 1350]);
   });
+
+  test('closing the picture leaves everything where it was', async ({ page }) => {
+    await pretendOutsideWorld(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Durham' }).click();
+    await unlock(page, 'Duke', 'Trinity Park', 'Downtown');
+    await openAnalysis(page);
+    const about = page.locator('details', { hasText: 'About the data' });
+    await about.locator('summary').click();
+
+    const button = page.getByRole('button', { name: 'Make my picture' });
+    await button.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Your picture' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+    await expect(about).toHaveAttribute('open', '');
+  });
 });
 
 test('nothing is wider than the screen', async ({ page }) => {

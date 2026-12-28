@@ -366,12 +366,15 @@ function openList() {
 }
 
 async function makePicture(button) {
-  button.disabled = true;
+  if (button.getAttribute('aria-busy')) return; // one at a time
+  const label = button.textContent;
+  button.setAttribute('aria-busy', 'true'); // disabling it would lose the keyboard's place
   button.textContent = 'Drawing…';
   try {
     await showPicture({ city: map.city, visited: map.visited, analysis, tiles: map.tiles });
   } finally {
-    update(); // brings the button back
+    button.removeAttribute('aria-busy');
+    button.textContent = label;
   }
 }
 
