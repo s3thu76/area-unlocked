@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Code, data and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Keep the finished page for publishing
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  browsers:
+    name: Browser tests (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            projects: --project=chrome --project=android
+          - engine: firefox
+            projects: --project=firefox
+          - engine: webkit
+            projects: --project=safari --project=iphone
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npx playwright test ${{ matrix.projects }}
+      - name: Keep the report if something failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-report-${{ matrix.engine }}
+          path: playwright-report/
+          retention-days: 7
+
+  publish:
+    name: Publish
+    if: github.ref == 'refs/heads/main'
+    needs: [check, browsers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
