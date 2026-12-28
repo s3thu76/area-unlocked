@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A shop, bar or park is missing
+    url: https://www.openstreetmap.org/fixthemap
+    about: The counts come from OpenStreetMap. Fix it there and everyone benefits.

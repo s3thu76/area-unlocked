@@ -1,0 +1,44 @@
+name: Something is wrong on the map
+description: A border, a name or a label doesn't match the city you know
+title: '[Map] '
+body:
+  - type: dropdown
+    id: city
+    attributes:
+      label: City
+      options:
+        - New York
+        - London
+        - Singapore
+        - Mumbai
+        - Chennai
+        - San Francisco
+        - Los Angeles
+        - Chicago
+        - Durham
+        - Another one, built from OpenStreetMap
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Neighbourhood
+      placeholder: Dadar West
+    validations:
+      required: true
+  - type: checkboxes
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - label: The border
+        - label: The name
+        - label: The label (food area, office area and so on)
+        - label: It's missing
+  - type: textarea
+    id: right
+    attributes:
+      label: What would be right?
+      description: Streets, a map link or a drawing all help.
+    validations:
+      required: true

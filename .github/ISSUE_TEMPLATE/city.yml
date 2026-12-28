@@ -1,0 +1,17 @@
+name: Suggest a built-in city
+description: Every city works, but a built-in one opens at once and has better borders
+labels: [enhancement]
+title: '[City] '
+body:
+  - type: input
+    id: city
+    attributes:
+      label: City
+    validations:
+      required: true
+  - type: textarea
+    id: borders
+    attributes:
+      label: Is there a published map of its neighbourhoods?
+      description: A city's open data site is a good place to look. The licence has to allow reuse.
+      placeholder: A link, and what you know about the licence

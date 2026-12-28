@@ -1,0 +1,28 @@
+name: Something doesn't work
+description: A button, a picture, a city that won't open
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? A screenshot says a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else see it?
+      placeholder: |
+        1. Open London
+        2. Unlock three areas
+        3. Tap "Make my picture"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser
+      placeholder: iPhone 15, Safari
+    validations:
+      required: true
