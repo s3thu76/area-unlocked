@@ -1,0 +1,13 @@
+# Installed packages and build output
+node_modules/
+dist/
+
+# Browser test output
+test-results/
+playwright-report/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.log

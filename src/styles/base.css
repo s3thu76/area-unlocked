@@ -1,0 +1,217 @@
+/*
+ * Colour belongs to the map: each bright hue means one kind of place, and those live in
+ * src/kinds.js. Everything here stays petrol and pale. src/map/palette.js has the same values for
+ * what's drawn on canvas.
+ */
+:root {
+  color-scheme: dark; /* scrollbars and form controls, on browsers that draw their own */
+
+  --water: #0b2b33;
+  --water-clear: rgba(11, 43, 51, 0);
+  --fog: #1b4c55;
+  --line: #34707b;
+  --panel: #0e333b;
+  --raised: #174650;
+  --raised-hover: #21606c;
+  --text: #eaf5f0;
+  --quiet: #a9c8c5;
+
+  --panel-width: 0px; /* on wide screens, the space beside the map */
+  --peek: 112px; /* on narrow screens, how much of the closed sheet shows */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --panel-width: 430px;
+    --peek: 0px;
+  }
+}
+
+@media (max-height: 480px) and (max-width: 899px) {
+  :root {
+    --peek: 92px;
+  }
+}
+
+/* Behind the start screen the map has the whole page to itself. */
+body.choosing {
+  --panel-width: 0px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--water);
+  color: var(--text);
+  font:
+    400 17px/1.5 'Sofia Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.display,
+h1,
+h2 {
+  font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 800;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(46px, 12vw, 60px);
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.icon-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-close {
+  width: 20px;
+  height: 20px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--raised);
+}
+
+.button.primary {
+  background: var(--text);
+  color: var(--water);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--raised-hover);
+  }
+
+  .button.primary:hover {
+    background: #fff;
+  }
+}
+
+.text-button {
+  min-height: 44px;
+  color: var(--quiet);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+input[type='text'],
+input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--water);
+  padding: 0 14px;
+  font-size: 17px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.pop {
+  animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

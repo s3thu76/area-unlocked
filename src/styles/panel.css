@@ -1,0 +1,398 @@
+/* The analysis: a sheet from below on a phone, a column beside the map on a laptop. */
+
+#panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86vh; /* for browsers that don't know dvh, the height without the address bar */
+  height: min(86vh, 86dvh);
+  background: var(--panel);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -1.5px 0 var(--line);
+  transform: translateY(calc(100% - var(--peek) - var(--safe-bottom)));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+}
+
+#panel.open {
+  transform: none;
+}
+
+/* Follows the finger, so no easing. */
+#panel.held {
+  transition: none;
+}
+
+body.choosing #panel {
+  visibility: hidden;
+}
+
+/* ---- The part of the sheet that always shows ---- */
+
+#sheet-handle {
+  flex: none;
+  height: var(--peek);
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 14px;
+  align-content: start;
+  touch-action: none;
+  position: relative;
+}
+
+#sheet-handle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 44px;
+  height: 4px;
+  margin-left: -22px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+#handle-type {
+  font-size: 34px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px 0 5px;
+  margin-bottom: -4px;
+}
+
+#handle-line {
+  color: var(--quiet);
+  font-size: 15.5px;
+  line-height: 1.35;
+  grid-column: 1;
+}
+
+#handle-percent {
+  font-style: normal;
+  font-size: 50px;
+  grid-row: 1/3;
+  grid-column: 2;
+  padding-top: 6px;
+}
+
+/* ---- Sections ---- */
+
+#panel-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 20px calc(36px + var(--safe-bottom));
+  flex: 1;
+}
+
+#panel-body > section {
+  padding: 22px 0;
+  border-top: 1.5px solid var(--raised);
+}
+
+#panel-body > section:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+#panel-body p {
+  color: var(--quiet);
+  margin-top: 6px;
+  max-width: 44ch;
+}
+
+#panel-body p strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* The handle already says it. */
+#explorer h2 {
+  display: none;
+}
+
+/* ---- Your areas against the city's ---- */
+
+.mix {
+  margin-top: 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.mix li {
+  display: grid;
+  grid-template-columns: 104px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 16px;
+}
+
+.mix .track {
+  position: relative;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--raised);
+}
+
+.mix .track i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.mix .track b,
+.mix-legend b {
+  width: 3px;
+  height: 24px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--panel);
+  border-radius: 2px;
+}
+
+.mix .track b {
+  position: absolute;
+  top: -5px;
+  margin-left: -1.5px;
+}
+
+.mix .count {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#panel-body .mix-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.mix-legend b {
+  height: 18px;
+}
+
+/* ---- Tourist or local ---- */
+
+.slider {
+  position: relative;
+  height: 44px;
+  margin: 14px 9px 0;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  top: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.slider i {
+  position: absolute;
+  top: 9px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--panel);
+}
+
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---- Where to go next ---- */
+
+.suggestions {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.suggestions button {
+  width: 100%;
+  text-align: left;
+  background: var(--raised);
+  border-radius: 12px;
+  padding: 12px 14px 12px 16px;
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.suggestions i,
+.legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: block;
+}
+
+.suggestions b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.suggestions span {
+  grid-column: 2;
+  color: var(--quiet);
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .suggestions button:hover {
+    background: #1d5561;
+  }
+}
+
+/* ---- Ground covered ---- */
+
+.regions {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.regions li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.regions span {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.regions .meter {
+  grid-column: 1/3;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.regions .meter i {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  border-radius: 4px;
+}
+
+/* ---- Buttons, legend and small print ---- */
+
+.actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.actions .button {
+  padding: 0 10px;
+}
+
+.actions .primary,
+.actions .full,
+.actions .text-button {
+  grid-column: 1/3;
+}
+
+.actions .text-button {
+  justify-self: start;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  font-size: 15.5px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: solid var(--quiet);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  margin-top: -5px;
+}
+
+details[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 5px;
+}
+
+#panel-body details p {
+  font-size: 15.5px;
+}
+
+/* ---- Laptops ---- */
+
+@media (min-width: 900px) {
+  #panel {
+    left: auto;
+    top: 0;
+    height: auto;
+    width: var(--panel-width);
+    border-radius: 0;
+    transform: none;
+    box-shadow: -1.5px 0 0 var(--raised);
+  }
+
+  #sheet-handle {
+    display: none;
+  }
+
+  #panel-body {
+    padding: 28px 30px 40px;
+  }
+
+  #explorer h2 {
+    display: block;
+  }
+}

@@ -1,0 +1,8 @@
+# The same line endings for everyone
+* text=auto eol=lf
+
+# One line per neighbourhood, so a change to one shows up as one line
+*.geojson text diff
+
+*.png binary
+*.gif binary

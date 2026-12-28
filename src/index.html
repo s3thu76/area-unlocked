@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <!-- %BANNER% -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Area Unlocked</title>
+    <meta
+      name="description"
+      content="How much of your city have you actually seen? Tap the neighbourhoods you've been to and find out what kind of explorer you are."
+    />
+    <meta name="theme-color" content="#0b2b33" />
+    <link rel="canonical" href="%SITE%" />
+    <link rel="icon" href="%ICON%" />
+
+    <!-- What LinkedIn and others show when someone shares the link. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE%" />
+    <meta
+      property="og:title"
+      content="Area Unlocked: how much of your city have you actually seen?"
+    />
+    <meta
+      property="og:description"
+      content="Tap the neighbourhoods you've been to. Find out what kind of explorer you are, and what you keep missing."
+    />
+    <meta property="og:image" content="%SITE%preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      /* %STYLES% */
+    </style>
+  </head>
+
+  <body class="choosing">
+    <main id="stage">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <canvas
+        id="overlay"
+        role="img"
+        aria-label="Neighbourhood map. The list button offers the same choices without the map."
+      ></canvas>
+
+      <header id="title-bar">
+        <button id="city-button" class="display" aria-label="Change city">
+          <span id="city-name"></span>
+          <svg class="icon-stroke" viewBox="0 0 20 20" stroke-width="3" aria-hidden="true">
+            <path d="M4 7l6 6 6-6" />
+          </svg>
+        </button>
+        <div id="score"></div>
+      </header>
+
+      <div id="note" hidden>
+        <span id="note-text"></span>
+        <button class="button" id="note-button"></button>
+      </div>
+      <div id="toast">
+        <b class="display" id="toast-name"></b>
+        <span id="toast-tag"></span>
+      </div>
+      <div id="tooltip">
+        <b id="tooltip-name"></b>
+        <small id="tooltip-line"></small>
+      </div>
+      <p id="source-line"></p>
+
+      <div id="tools">
+        <button class="zoom" id="zoom-in" aria-label="Zoom in">
+          <svg class="icon-stroke" viewBox="0 0 22 22" stroke-width="2.4">
+            <path d="M11 4v14M4 11h14" />
+          </svg>
+        </button>
+        <button class="zoom" id="zoom-out" aria-label="Zoom out">
+          <svg class="icon-stroke" viewBox="0 0 22 22" stroke-width="2.4">
+            <path d="M4 11h14" />
+          </svg>
+        </button>
+        <button id="fit-button" aria-label="Show the whole city">
+          <svg class="icon-stroke" viewBox="0 0 22 22" stroke-width="2.2">
+            <path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5" />
+          </svg>
+        </button>
+        <button id="list-button" aria-label="Choose from a list">
+          <svg class="icon-stroke" viewBox="0 0 22 22" stroke-width="2.2">
+            <path d="M9 5h10M9 11h10M9 17h10M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <aside id="panel" aria-label="Your analysis">
+      <button id="sheet-handle" aria-expanded="false" aria-controls="panel-body">
+        <b class="display" id="handle-type"></b>
+        <span id="handle-line"></span>
+        <em class="display" id="handle-percent"></em>
+      </button>
+      <div id="panel-body"></div>
+    </aside>
+
+    <section id="start" aria-label="Choose a city">
+      <button id="close-start" aria-label="Back to the map" hidden>
+        <svg class="icon-stroke icon-close" viewBox="0 0 20 20" stroke-width="2.6">
+          <path d="M4 4l12 12M16 4L4 16" />
+        </svg>
+      </button>
+      <div id="start-content">
+        <h1>Area Unlocked</h1>
+        <p id="question">How much of your city have you actually seen?</p>
+        <div id="start-actions">
+          <button class="button primary" id="locate-button">Use my location</button>
+          <button class="button" id="resume-button" hidden></button>
+        </div>
+        <p id="start-message" role="status"></p>
+        <div id="city-list"></div>
+        <form id="search-form">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Any other city"
+            aria-label="Any other city"
+            autocomplete="off"
+            enterkeyhint="go"
+          />
+          <button class="button">Open</button>
+        </form>
+        <small id="credits"></small>
+      </div>
+    </section>
+
+    <dialog id="list-dialog" aria-labelledby="list-title">
+      <div class="dialog-header">
+        <h2 id="list-title">Pick from a list</h2>
+        <button data-close aria-label="Close">
+          <svg class="icon-stroke icon-close" viewBox="0 0 20 20" stroke-width="2.6">
+            <path d="M4 4l12 12M16 4L4 16" />
+          </svg>
+        </button>
+      </div>
+      <div class="search-row">
+        <input
+          type="search"
+          id="list-search"
+          placeholder="Search neighbourhoods"
+          aria-label="Search neighbourhoods"
+          autocomplete="off"
+        />
+      </div>
+      <div id="list-rows"></div>
+    </dialog>
+
+    <dialog id="picture-dialog" aria-labelledby="picture-title">
+      <div class="dialog-header">
+        <h2 id="picture-title">Your picture</h2>
+        <button data-close aria-label="Close">
+          <svg class="icon-stroke icon-close" viewBox="0 0 20 20" stroke-width="2.6">
+            <path d="M4 4l12 12M16 4L4 16" />
+          </svg>
+        </button>
+      </div>
+      <div class="picture-body">
+        <img id="picture-image" alt="" />
+        <div class="button-row">
+          <button class="button primary" id="picture-share">Share</button>
+          <a class="button" id="picture-save" download="area-unlocked.png">Save picture</a>
+        </div>
+        <p>If saving doesn't work inside an app, press and hold the picture instead.</p>
+      </div>
+    </dialog>
+
+    <!-- The built-in cities: borders, names and place counts, packed small by the build. -->
+    <script type="application/json" id="cities">
+      "%CITIES%"
+    </script>
+    <script>
+      /* %SCRIPT% */
+    </script>
+  </body>
+</html>

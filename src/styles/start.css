@@ -1,0 +1,197 @@
+/* The start screen. The map shows through, lit up one neighbourhood at a time. */
+
+#start {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: calc(24px + var(--safe-top)) 22px calc(20px + var(--safe-bottom));
+  overflow-y: auto;
+  background: linear-gradient(
+    0deg,
+    var(--water) 0 48%,
+    rgba(11, 43, 51, 0.72) 60%,
+    var(--water-clear) 78%
+  );
+}
+
+#start-content {
+  max-width: 560px;
+  margin-top: auto;
+}
+
+h1 {
+  font-size: clamp(84px, 25vw, 168px);
+  line-height: 0.8;
+  margin-left: -0.03em;
+}
+
+#question {
+  font-size: clamp(21px, 5.4vw, 27px);
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 14px 0 20px;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+#start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#start-actions .button {
+  min-height: 54px;
+  font-size: 18px;
+}
+
+#start-message {
+  min-height: 26px;
+  margin-top: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 46ch;
+}
+
+#city-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#city-list button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--raised);
+  font-weight: 600;
+}
+
+#city-list button[aria-current='true'] {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+@media (hover: hover) {
+  #city-list button:hover {
+    background: var(--raised-hover);
+  }
+}
+
+#search-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 440px;
+}
+
+#credits {
+  display: block;
+  margin-top: 18px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--quiet);
+  max-width: 52ch;
+}
+
+#close-start {
+  position: absolute;
+  right: 14px;
+  top: calc(12px + var(--safe-top));
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+}
+
+/* While a city is being looked up. */
+body.busy #start-actions .button,
+body.busy #city-list,
+body.busy #search-form {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  #start {
+    padding: 40px 6vw;
+    background: linear-gradient(
+      90deg,
+      var(--water) 0 30%,
+      rgba(11, 43, 51, 0.7) 42%,
+      var(--water-clear) 58%
+    );
+  }
+
+  #start-content {
+    margin: auto 0;
+  }
+}
+
+/* Small phones, where the title would push the cities off the screen. */
+@media (max-height: 640px) and (max-width: 899px) {
+  h1 {
+    font-size: 72px;
+  }
+
+  #question {
+    font-size: 20px;
+    margin: 10px 0 14px;
+  }
+
+  #start-message {
+    margin-top: 8px;
+  }
+}
+
+/* Phones on their side: title on the left, cities on the right. */
+@media (max-height: 480px) and (max-width: 899px) {
+  #start {
+    background: linear-gradient(0deg, var(--water) 0 40%, rgba(11, 43, 51, 0.6));
+  }
+
+  #start-content {
+    max-width: none;
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  #start-content > * {
+    grid-column: 1;
+  }
+
+  #start-content > #city-list {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin-top: 0;
+  }
+
+  #start-content > #search-form {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  #start-content > #credits {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 0;
+  }
+
+  h1 {
+    line-height: 0.84;
+    max-width: 7ch;
+  }
+
+  #question {
+    max-width: 20ch;
+  }
+}

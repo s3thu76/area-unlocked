@@ -1,0 +1,48 @@
+{
+  "name": "area-unlocked",
+  "version": "1.0.0",
+  "private": true,
+  "description": "How much of your city have you actually seen? Tap the neighbourhoods you've been to and find out what kind of explorer you are.",
+  "keywords": [
+    "city",
+    "explorer",
+    "map",
+    "neighbourhoods",
+    "openstreetmap"
+  ],
+  "homepage": "https://s3thu76.github.io/area-unlocked/",
+  "bugs": {
+    "url": "https://github.com/s3thu76/area-unlocked/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s3thu76/area-unlocked.git"
+  },
+  "license": "UNLICENSED",
+  "author": "Sethuram Senthil Kumar",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browser": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "prettier --check . && eslint . && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource/sofia-sans": "^6.0.0",
+    "@fontsource/sofia-sans-extra-condensed": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "polylabel": "^2.1.0",
+    "prettier": "^3.10.3",
+    "topojson-server": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
